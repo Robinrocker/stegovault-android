@@ -1,0 +1,27 @@
+[package]
+name = "stegovault_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+argon2 = { version = "0.5", features = ["zeroize"] }
+chacha20poly1305 = "0.10"
+getrandom = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jni = "0.21"
+sha2 = "0.10"
+zeroize = "1"
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
+
+[profile.test.package.argon2]
+opt-level = 3
+[profile.test.package.blake2]
+opt-level = 3

@@ -1,0 +1,23 @@
+# Rust build outputs & native binaries
+rust-core/target/
+rust-core/dist/
+*.so
+*.dll
+*.dylib
+
+# Android / Gradle build outputs & local machine config
+android-app/local.properties
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/.idea/
+*.apk
+*.aab
+*.iml
+*.keystore
+*.jks
+
+# OS & misc
+.DS_Store
+Thumbs.db
+*.log
