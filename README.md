@@ -8,12 +8,18 @@
 >
 > 离线 PNG 图片加密隐写保险箱（Argon2id + ChaCha20-Poly1305 + SHA-256 图像 AAD + 无损 RGB LSB 隐写）
 
+## Screenshot / 真机实拍
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="StegoVault Screenshot" width="320" />
+</p>
+
 ## Highlights / 核心特性
 
 - **Authenticated Encryption**: Argon2id KDF + ChaCha20-Poly1305 AEAD with SHA-256 image digest as AAD (detects wrong password or any pixel tampering).
 - **Lossless RGB LSB Container**: 1-bit (PSNR > 51 dB, invisible to human eye) or 2-bit depth; exports lossless PNG directly to gallery.
 - **Zero Permissions Needed**: Works out-of-the-box with built-in test canvas or system photo picker.
-- **Ultra-light R8 Release**: Only **3.33 MB** (rm64-v8a).
+- **Ultra-light R8 Release**: Only **3.33 MB** (`arm64-v8a`).
 
 ## Download / 下载安装
 
@@ -28,7 +34,7 @@ Download the signed, R8-minified `arm64-v8a` APK directly from **[Releases](http
 
 ## Build from Source / 从源码构建
 
-`ash
+```bash
 # 1. Test Rust core
 cd rust-core && cargo test
 
@@ -39,7 +45,7 @@ cargo ndk -t arm64-v8a -o ../android-app/app/src/main/jniLibs build --release
 # 3. Build Android APK
 cd ../android-app
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
-`
+```
 
 ## License
 
