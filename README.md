@@ -1,44 +1,44 @@
 # StegoVault
 
-Offline PNG steganography encrypted vault using Argon2id, ChaCha20-Poly1305 (with SHA-256 image AAD), and lossless RGB LSB embedding powered by Rust and Jetpack Compose.
+[![CI](https://github.com/Robinrocker/stegovault-android/actions/workflows/ci.yml/badge.svg)](https://github.com/Robinrocker/stegovault-android/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Robinrocker/stegovault-android)](https://github.com/Robinrocker/stegovault-android/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Architecture
+> Offline PNG steganography encrypted vault using Argon2id, ChaCha20-Poly1305 (SHA-256 image AAD) & RGB LSB embedding
+>
+> 离线 PNG 图片加密隐写保险箱（Argon2id + ChaCha20-Poly1305 + SHA-256 图像 AAD + 无损 RGB LSB 隐写）
 
-- **ust-core/** — Pure Rust computation/DSP/crypto engine compiled to rm64-v8a (cdylib via JNI) with host unit tests (cargo test).
-- **ndroid-app/** — Native Android Jetpack Compose + Material 3 UI with graceful Demo Mode fallback when the native .so is absent.
-- **CONTRACT.md** — Exact JNI bridge signatures and binary/JSON data layout shared between Rust and Kotlin.
-- **scripts/** — Cross-compilation helper script for arch64-linux-android.
+## Highlights / 核心特性
 
-## Quick Start
+- **Authenticated Encryption**: Argon2id KDF + ChaCha20-Poly1305 AEAD with SHA-256 image digest as AAD (detects wrong password or any pixel tampering).
+- **Lossless RGB LSB Container**: 1-bit (PSNR > 51 dB, invisible to human eye) or 2-bit depth; exports lossless PNG directly to gallery.
+- **Zero Permissions Needed**: Works out-of-the-box with built-in test canvas or system photo picker.
+- **Ultra-light R8 Release**: Only **3.33 MB** (rm64-v8a).
 
-### 1. Build & Test Rust Core
+## Download / 下载安装
+
+Download the signed, R8-minified `arm64-v8a` APK directly from **[Releases](https://github.com/Robinrocker/stegovault-android/releases/latest)** (Android 10+ / API 29+).
+
+## Architecture / 架构说明
+
+- `rust-core/` — Pure Rust computation/DSP/crypto engine compiled to `arm64-v8a` JNI library (`libstegovault_core.so`) with host unit tests (`cargo test`).
+- `android-app/` — Native Android Jetpack Compose + Material 3 UI with automatic Demo Mode fallback when the native `.so` is absent.
+- `CONTRACT.md` — Shared JNI method signatures and binary/JSON data layout.
+- `scripts/` — Cross-compilation helper script for `aarch64-linux-android`.
+
+## Build from Source / 从源码构建
 
 `ash
-cd rust-core
-cargo test
-`
+# 1. Test Rust core
+cd rust-core && cargo test
 
-### 2. Cross-Compile for Android (rm64-v8a)
-
-Make sure arch64-linux-android target and Android NDK (ANDROID_NDK_HOME) are installed:
-
-`ash
+# 2. Cross-compile arm64-v8a .so (requires Android NDK & aarch64-linux-android target)
 rustup target add aarch64-linux-android
-`
-
-Then run the build script in scripts/ (Windows PowerShell) or build with cargo-ndk:
-
-`ash
 cargo ndk -t arm64-v8a -o ../android-app/app/src/main/jniLibs build --release
-`
 
-### 3. Build Android APK
-
-Create ndroid-app/local.properties pointing to your Android SDK (sdk.dir=...), then run:
-
-`ash
-cd android-app
-./gradlew :app:testDebugUnitTest :app:assembleDebug
+# 3. Build Android APK
+cd ../android-app
+./gradlew :app:testDebugUnitTest :app:assembleRelease
 `
 
 ## License
